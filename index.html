@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <title>V3 PCs Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="logo">V3</div>
+      <div class="brand"><span class="overline">LOCAL SECURITY TOOL</span><h1>V3 PCs Check</h1></div>
+      <div class="ready"><span></span> READY</div>
+    </header>
+
+    <section class="intro">
+      <div class="tag">FILE INSPECTION / VERSION 3</div>
+      <h2>Scan smarter.<br><em>Stay in control.</em></h2>
+      <p>Inspect selected folders and files for suspicious names and script patterns. Analysis runs locally in your browser.</p>
+      <button class="main-button" id="startButton">START SCAN <span>↗</span></button>
+    </section>
+
+    <section class="scan-card">
+      <div class="card-top">
+        <div><span class="overline">SCAN OVERVIEW</span><h3 id="scanTitle">Waiting for scan</h3></div>
+        <div class="file-count" id="fileCount">0 FILES</div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="progress-labels"><span id="progressText">Ready when you are</span><b id="progressPercent">0%</b></div>
+      <div id="results" class="results"><div class="placeholder">Your scan results will appear here.</div></div>
+    </section>
+
+    <section class="history-card" id="historyCard" hidden>
+      <div class="card-top"><div><span class="overline">LOCAL HISTORY</span><h3>Recent scans</h3></div><button class="quiet-button" id="closeHistory">CLOSE</button></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <footer><span>V3 PCs Check</span><span>Local analysis · No uploads</span><button id="historyButton">SCAN HISTORY</button></footer>
+  </main>
+
+  <div class="modal-backdrop" id="permissionModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-accent"></div>
+      <div class="overline">SCAN PERMISSION</div>
+      <h2 id="modalTitle">Ready to begin?</h2>
+      <p>Accept to start a priority folder scan. Your browser may ask you to select a folder the first time. Previously granted access may be reused when supported.</p>
+      <div class="privacy-note"><span class="privacy-mark"></span><span>V3 PCs Check only reads items you grant access to. It cannot silently inspect your entire device or bypass browser permissions.</span></div>
+      <div class="modal-actions">
+        <button class="accept-button" id="acceptButton">ACCEPT <span>→</span></button>
+        <button class="reject-button" id="rejectButton">REJECT</button>
+      </div>
+    </section>
+  </div>
+
+  <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+  <input id="filesInput" type="file" multiple hidden>
+  <script src="app.js"></script>
+</body>
+</html>
